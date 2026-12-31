@@ -100,53 +100,42 @@ article h2{font-size:clamp(1.35rem,2.6vw,1.7rem);font-weight:800;letter-spacing:
 .check b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .check span{color:var(--ink-2);font-size:.98rem}
 
-.maturity{margin:36px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 18px 16px;box-shadow:var(--shadow);width:min(1080px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%)}
+.maturity{margin:36px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 18px 20px;box-shadow:var(--shadow)}
 .maturity figcaption{font-weight:700;font-size:1.02rem;letter-spacing:-.015em}
 .maturity .note{color:var(--muted);font-size:.9rem;margin-top:6px}
-.journey-map{margin-top:14px}
-.journey-map svg{width:100%;height:auto;display:block}
-.journey-map svg.j-phone{display:none}
-.jm-track{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:butt;stroke-linejoin:round}
-.jm-stall{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:butt;stroke-linejoin:round}
-.jm-exit{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:butt;stroke-linejoin:round}
-.jm-station{fill:var(--surface);stroke:var(--accent);stroke-width:3.5}
-.jm-station-stall{fill:var(--amber);stroke:var(--amber);stroke-width:2}
-.jm-name{fill:var(--ink);font-family:Inter,sans-serif;font-weight:800;font-size:15px}
-.jm-cap{fill:var(--muted);font-family:Inter,sans-serif;font-weight:500;font-size:12px}
-.jm-stall-label{fill:var(--amber);font-family:Inter,sans-serif;font-weight:800;font-size:13px}
-.jm-exit-label{fill:var(--amber);font-family:Inter,sans-serif;font-weight:700;font-size:12px}
-.jm-sym{fill:var(--ink-2);font-family:Inter,sans-serif;font-weight:500;font-size:12px}
-.jm-icon{fill:color-mix(in srgb,var(--ink) 10%,var(--surface));stroke:var(--ink-2);stroke-width:1.3}
-.jm-icon-ai{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3}
-.jm-icon-thin{fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.3}
-.jm-icon-trust{fill:var(--green-soft);stroke:var(--green);stroke-width:1.3}
-.jm-icon-core{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3}
-.stall-copy{margin-top:4px;color:var(--muted);font-size:.86rem}
+.stages{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:8px;margin-top:18px;align-items:start}
+.stage-col{min-width:0}
+.stages > .arrow{margin-top:92px}
+.stage{border:1px solid var(--line);border-radius:16px;padding:12px 10px 14px;background:var(--surface-2);min-width:0}
+.stage h3{font-size:.92rem;font-weight:800;letter-spacing:-.02em}
+.stage .tag{display:inline-block;margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:12px}
+.layer{width:100%;text-align:center;border-radius:8px;padding:6px 6px;font-size:.72rem;font-weight:600;line-height:1.25;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+.layer.l1{width:46%}
+.layer.l2{width:60%}
+.layer.l3{width:74%}
+.layer.l4{width:86%}
+.layer.l5{width:100%}
+.layer.agent{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--ink)}
+.layer.thin{background:var(--violet-soft);border-color:color-mix(in srgb,var(--violet) 35%,var(--line))}
+.layer.core{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.stage p{margin-top:10px;font-size:.78rem;color:var(--muted);line-height:1.4}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.35rem;font-weight:800;line-height:1}
+
+.stall-attach{margin-top:4px;display:flex;flex-direction:column;align-items:center}
+.stall-down{color:var(--amber);font-size:1.2rem;font-weight:800;line-height:1;margin:2px 0 6px}
+.stall{width:calc(100% + 36px);margin-left:-18px;border:1.5px solid var(--amber);background:var(--amber-soft);border-radius:16px;padding:12px 12px 14px}
+.stall h3{font-size:.98rem;font-weight:800;color:var(--ink)}
+.stall p{margin-top:6px;color:var(--ink-2);font-size:.86rem;white-space:nowrap}
+.loop{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--amber);font-weight:700;font-size:.82rem}
+.loop-mark{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid var(--amber);border-radius:999px;font-size:1rem;line-height:1}
+.exit-row{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:8px;margin-left:8px;width:calc(100% + 72px);color:var(--amber);font-weight:700;font-size:.82rem;text-align:left}
+.exit-row .arr{font-size:1.15rem;line-height:1}
 
 .self{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 22px;box-shadow:var(--shadow)}
 .self h2{margin-top:0}
-.self h3{font-size:1.12rem;font-weight:800;letter-spacing:-.02em;margin-top:28px}
 .self ol{margin:16px 0 0 20px;color:var(--ink-2)}
 .self li{margin-bottom:10px;font-size:1.02rem}
-.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.count{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.count b{display:block;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-.count span{display:block;margin-top:4px;color:var(--ink-2);font-size:.9rem;line-height:1.4}
-.map{margin:18px 0 0;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:16px 12px 14px}
-.map figcaption{font-weight:700;font-size:.92rem}
-.map .note{color:var(--muted);font-size:.82rem;margin-top:4px}
-.map-flow{display:flex;align-items:stretch;gap:6px;margin-top:14px}
-.map-node{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
-.map-node .k{display:block;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.map-node .n{display:block;margin-top:4px;font-weight:700;font-size:.82rem;line-height:1.25;color:var(--ink)}
-.map-node.sys{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
-.map-node.person{background:var(--violet-soft);border-color:color-mix(in srgb,var(--violet) 35%,var(--line))}
-.map-node.decide{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line))}
-.map-hop{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 42px;color:var(--accent);font-weight:800}
-.map-hop .arr{font-size:1.05rem;line-height:1}
-.map-hop .hn{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.04em;margin-top:2px}
-.map-tally{margin-top:12px;color:var(--ink-2);font-size:.86rem}
-.map-tally b{color:var(--ink)}
 .close-q{margin-top:28px;font-size:clamp(1.2rem,2.4vw,1.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 
 .back{display:inline-flex;margin:28px 0 8px;font-weight:600}
@@ -158,18 +147,18 @@ footer a:hover{color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 @media(max-width:760px){
-  .journey-map svg.j-desk{display:none}
-  .journey-map svg.j-phone{display:block}
+  .stages{grid-template-columns:1fr}
+  .stages > .arrow{margin-top:0;transform:rotate(90deg);padding:2px 0}
+  .stall{width:100%;margin-left:0}
+  .stall p{white-space:normal}
+  .exit-row{width:100%;margin-left:0;justify-content:center;text-align:center}
+  .exit-row .arr{transform:rotate(90deg)}
 }
 @media(max-width:600px){
   .wrap,.wrap-wide{padding:0 16px}
   .hero{padding-top:36px}
-  .maturity{padding:16px 12px;width:calc(100vw - 24px)}
+  .maturity{padding:16px 12px}
   h1{font-size:1.85rem}
-  .counts{grid-template-columns:1fr}
-  .map-flow{flex-direction:column;align-items:stretch}
-  .map-hop{flex-direction:row;gap:8px;flex-basis:auto;padding:2px 0}
-  .map-hop .arr{transform:rotate(90deg)}
 }
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -208,214 +197,80 @@ footer a:hover{color:var(--accent)}
     <p>What's left looks thinner, and more serious. A small band of agent supervisors. They don't need to touch every ticket. They own the thresholds. They own the exception paths. They own the trust scores that say whether a number is allowed to move.</p>
 
     <h2>The real bottleneck was never the model.</h2>
-    <p>It was whether anyone could tell clean data from confident data. A model can sound sure and still be wrong. A dashboard can look complete and still be a week old. I started my career measuring signal-to-noise on drive tests. The same habit applies here.</p>
-    <p>I keep coming back to a simple idea I call a data trust layer. Four checks, in plain words.</p>
-    <div class="checks">
-      <div class="check"><b>Lineage tracking</b><span>Can we see where this number came from?</span></div>
-      <div class="check"><b>Freshness checks</b><span>Is it still true today?</span></div>
-      <div class="check"><b>Cross-validation</b><span>Does another source agree?</span></div>
-      <div class="check"><b>Threshold gates</b><span>If it fails a check, does it stop, or does it keep going?</span></div>
-    </div>
+    <p>It was whether anyone could tell clean data from confident data. A model can sound sure and still be wrong, and a dashboard can look complete and still be a week old. I started my career measuring signal-to-noise on drive tests, and the same habit applies here. What I keep looking for is a data trust layer: a plain check on where a number came from, and whether it is still allowed to move.</p>
 
     <figure class="maturity" aria-labelledby="maturity-title" aria-describedby="maturity-desc">
-      <figcaption id="maturity-title">A journey through four maturity stages</figcaption>
+      <figcaption id="maturity-title">Three maturity stages</figcaption>
       <p class="note">Stages, not dates. Every company moves at its own speed.</p>
-      <p id="maturity-desc" class="sr-only">A transit-style journey map. One continuous path runs Pre-AI, then Current AI, then Post-AI, then RSI AI. Each stage is a station. Pre-AI is a tall pyramid with humans everywhere. Current AI is a pyramid with a small AI strip under the frontline. Post-AI is a barbell with a thin middle band of agent supervisors. RSI AI, recursive self-improvement, is a small human core over a wide agent layer with a data-trust band. Right after Current AI, a warning-colored loop branches off: The Stall, where most of us spend the longest. In the Stall, agents stay helpers, the middle does not compress, there are no thresholds or exception paths, and bad data keeps flowing upward. The loop returns to itself. The only exit is a ramp labeled Retrofit the data trust layer, which rejoins the main line just before Post-AI.</p>
+      <p id="maturity-desc" class="sr-only">Three maturity stages, not dates, connected as a progression. Pre-AI is a five-layer pyramid with humans everywhere. An arrow leads to Current AI, where the pyramid stays and agents sit below the frontline as helpers. An arrow leads to Post-AI, where agents take coordination work and a thin band of supervisors remains. Under Current AI, The Stall is attached with a small loop arrow. One exit arrow, labeled Retrofit the data trust layer, leads from the Stall to Post-AI.</p>
 
-      <div class="journey-map">
-        <svg class="j-desk" viewBox="0 0 1120 620" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arr-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto">
-              <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent)"/>
-            </marker>
-            <marker id="arr-stall" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
-              <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--amber)"/>
-            </marker>
-          </defs>
+      <div class="stages">
+        <section class="stage">
+          <h3>Pre-AI</h3>
+          <span class="tag">Humans everywhere</span>
+          <div class="pyr" aria-hidden="true">
+            <div class="layer l1">C-suite</div>
+            <div class="layer l2">Senior leaders</div>
+            <div class="layer l3">Middle management</div>
+            <div class="layer l4">Supervisors</div>
+            <div class="layer l5">Frontline</div>
+          </div>
+          <p>A five-layer pyramid. People carry the work and the information.</p>
+        </section>
 
-          <path class="jm-track" d="M150 176 H312" marker-end="url(#arr-main)"/>
-          <path class="jm-track" d="M384 176 H590" marker-end="url(#arr-main)"/>
-          <path class="jm-track" d="M642 176 H772" marker-end="url(#arr-main)"/>
-          <path class="jm-track" d="M844 176 H972" marker-end="url(#arr-main)"/>
+        <div class="arrow" aria-hidden="true">→</div>
 
-          <path class="jm-stall" d="M360 248 V332" marker-end="url(#arr-stall)"/>
-          <path class="jm-stall" d="M360 344 A 70 70 0 1 1 358.5 344" marker-end="url(#arr-stall)"/>
-          <path class="jm-exit" d="M430 372 C 520 330, 618 280, 618 196" marker-end="url(#arr-stall)"/>
+        <div class="stage-col">
+          <section class="stage">
+            <h3>Current AI</h3>
+            <span class="tag">Agents as helpers</span>
+            <div class="pyr" aria-hidden="true">
+              <div class="layer l1">C-suite</div>
+              <div class="layer l2">Senior leaders</div>
+              <div class="layer l3">Middle management</div>
+              <div class="layer l4">Supervisors</div>
+              <div class="layer l5">Frontline</div>
+              <div class="layer l5 agent">Agents · helpers</div>
+            </div>
+            <p>The pyramid stays. Agents sit below the frontline and help.</p>
+          </section>
 
-          <g transform="translate(130 14)">
-            <polygon class="jm-icon" points="0,6 26,6 32,20 -6,20"/>
-            <polygon class="jm-icon" points="-8,22 34,22 40,36 -14,36"/>
-            <polygon class="jm-icon" points="-16,38 42,38 48,52 -22,52"/>
-            <polygon class="jm-icon" points="-24,54 50,54 56,68 -30,68"/>
-            <polygon class="jm-icon" points="-32,70 58,70 64,86 -38,86"/>
-          </g>
-          <g transform="translate(360 10)">
-            <polygon class="jm-icon" points="0,6 26,6 32,20 -6,20"/>
-            <polygon class="jm-icon" points="-8,22 34,22 40,36 -14,36"/>
-            <polygon class="jm-icon" points="-16,38 42,38 48,52 -22,52"/>
-            <polygon class="jm-icon" points="-24,54 50,54 56,68 -30,68"/>
-            <polygon class="jm-icon" points="-32,70 58,70 64,82 -38,82"/>
-            <rect class="jm-icon-ai" x="-40" y="86" width="106" height="12" rx="3"/>
-          </g>
-          <g transform="translate(810 26)">
-            <rect class="jm-icon-core" x="-38" y="6" width="76" height="18" rx="4"/>
-            <rect class="jm-icon-thin" x="-9" y="28" width="18" height="26" rx="3"/>
-            <rect class="jm-icon-ai" x="-50" y="58" width="100" height="22" rx="4"/>
-          </g>
-          <g transform="translate(1010 22)">
-            <rect class="jm-icon-core" x="-16" y="6" width="32" height="16" rx="4"/>
-            <rect class="jm-icon-thin" x="-22" y="26" width="44" height="10" rx="3"/>
-            <rect class="jm-icon-trust" x="-48" y="40" width="96" height="12" rx="3"/>
-            <rect class="jm-icon-ai" x="-56" y="56" width="112" height="24" rx="4"/>
-          </g>
+          <div class="stall-attach">
+            <div class="stall-down" aria-hidden="true">↓</div>
+            <aside class="stall">
+              <h3>The Stall</h3>
+              <p>Where most of us spend the longest.</p>
+              <div class="loop"><span class="loop-mark" aria-hidden="true">↻</span> Loops on itself</div>
+            </aside>
+            <div class="exit-row"><span class="arr" aria-hidden="true">→</span> Retrofit the data trust layer</div>
+          </div>
+        </div>
 
-          <circle class="jm-station" cx="130" cy="176" r="12"/>
-          <circle class="jm-station" cx="360" cy="176" r="12"/>
-          <circle class="jm-station" cx="810" cy="176" r="12"/>
-          <circle class="jm-station" cx="1010" cy="176" r="12"/>
-          <circle class="jm-station-stall" cx="618" cy="176" r="7"/>
+        <div class="arrow" aria-hidden="true">→</div>
 
-          <text class="jm-name" x="130" y="214" text-anchor="middle">Pre-AI</text>
-          <text class="jm-cap" x="130" y="232" text-anchor="middle">Tall pyramid. Humans everywhere.</text>
-
-          <text class="jm-name" x="360" y="214" text-anchor="middle">Current AI</text>
-          <text class="jm-cap" x="360" y="232" text-anchor="middle">Pyramid with an AI strip below.</text>
-
-          <text class="jm-name" x="810" y="214" text-anchor="middle">Post-AI</text>
-          <text class="jm-cap" x="810" y="232" text-anchor="middle">Barbell. Thin middle band.</text>
-
-          <text class="jm-name" x="1010" y="214" text-anchor="middle">RSI AI</text>
-          <text class="jm-cap" x="1010" y="232" text-anchor="middle">Human core, trust band, agents.</text>
-
-          <text class="jm-sym" x="478" y="400">Agents stay helpers</text>
-          <text class="jm-sym" x="478" y="418">Middle doesn't compress</text>
-          <text class="jm-sym" x="478" y="436">No thresholds or exception paths</text>
-          <text class="jm-sym" x="478" y="454">Bad data keeps flowing upward</text>
-          <text class="jm-exit-label" x="648" y="292">Retrofit the data trust layer</text>
-          <text class="jm-stall-label" x="360" y="530" text-anchor="middle">The Stall: where most of us spend the longest</text>
-        </svg>
-
-        <svg class="j-phone" viewBox="0 0 360 920" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arr-main-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto">
-              <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent)"/>
-            </marker>
-            <marker id="arr-stall-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto">
-              <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--amber)"/>
-            </marker>
-          </defs>
-
-          <path class="jm-track" d="M36 108 V168" marker-end="url(#arr-main-m)"/>
-          <path class="jm-track" d="M36 268 V578" marker-end="url(#arr-main-m)"/>
-          <path class="jm-track" d="M36 658 V850" marker-end="url(#arr-main-m)"/>
-
-          <path class="jm-stall" d="M48 248 H230" marker-end="url(#arr-stall-m)"/>
-          <path class="jm-stall" d="M274 210 A 38 38 0 1 0 275 210" marker-end="url(#arr-stall-m)"/>
-          <path class="jm-exit" d="M312 248 H332 V530 H48" marker-end="url(#arr-stall-m)"/>
-
-          <g transform="translate(36 8) scale(.56)">
-            <polygon class="jm-icon" points="0,6 26,6 32,20 -6,20"/>
-            <polygon class="jm-icon" points="-8,22 34,22 40,36 -14,36"/>
-            <polygon class="jm-icon" points="-16,38 42,38 48,52 -22,52"/>
-            <polygon class="jm-icon" points="-24,54 50,54 56,68 -30,68"/>
-            <polygon class="jm-icon" points="-32,70 58,70 64,86 -38,86"/>
-          </g>
-          <g transform="translate(36 176) scale(.56)">
-            <polygon class="jm-icon" points="0,6 26,6 32,20 -6,20"/>
-            <polygon class="jm-icon" points="-8,22 34,22 40,36 -14,36"/>
-            <polygon class="jm-icon" points="-16,38 42,38 48,52 -22,52"/>
-            <polygon class="jm-icon" points="-24,54 50,54 56,68 -30,68"/>
-            <polygon class="jm-icon" points="-32,70 58,70 64,82 -38,82"/>
-            <rect class="jm-icon-ai" x="-40" y="86" width="106" height="12" rx="3"/>
-          </g>
-          <g transform="translate(36 578) scale(.58)">
-            <rect class="jm-icon-core" x="-38" y="6" width="76" height="18" rx="4"/>
-            <rect class="jm-icon-thin" x="-9" y="28" width="18" height="26" rx="3"/>
-            <rect class="jm-icon-ai" x="-50" y="58" width="100" height="22" rx="4"/>
-          </g>
-          <g transform="translate(36 778) scale(.58)">
-            <rect class="jm-icon-core" x="-16" y="6" width="32" height="16" rx="4"/>
-            <rect class="jm-icon-thin" x="-22" y="26" width="44" height="10" rx="3"/>
-            <rect class="jm-icon-trust" x="-48" y="40" width="96" height="12" rx="3"/>
-            <rect class="jm-icon-ai" x="-56" y="56" width="112" height="24" rx="4"/>
-          </g>
-
-          <circle class="jm-station" cx="36" cy="88" r="11"/>
-          <circle class="jm-station" cx="36" cy="248" r="11"/>
-          <circle class="jm-station-stall" cx="36" cy="530" r="7"/>
-          <circle class="jm-station" cx="36" cy="638" r="11"/>
-          <circle class="jm-station" cx="36" cy="870" r="11"/>
-
-          <text class="jm-name" x="58" y="84">Pre-AI</text>
-          <text class="jm-cap" x="58" y="102">Tall pyramid.</text>
-          <text class="jm-cap" x="58" y="118">Humans everywhere.</text>
-
-          <text class="jm-name" x="58" y="244">Current AI</text>
-          <text class="jm-cap" x="58" y="278">Pyramid with an</text>
-          <text class="jm-cap" x="58" y="294">AI strip below.</text>
-
-          <text class="jm-stall-label" x="150" y="332">The Stall: where most</text>
-          <text class="jm-stall-label" x="150" y="348">of us spend the longest</text>
-          <text class="jm-sym" x="150" y="372">Agents stay helpers</text>
-          <text class="jm-sym" x="150" y="388">Middle doesn't compress</text>
-          <text class="jm-sym" x="150" y="404">No thresholds or</text>
-          <text class="jm-sym" x="150" y="420">exception paths</text>
-          <text class="jm-sym" x="150" y="436">Bad data keeps flowing upward</text>
-          <text class="jm-exit-label" x="58" y="514">Retrofit the data trust layer</text>
-
-          <text class="jm-name" x="58" y="634">Post-AI</text>
-          <text class="jm-cap" x="58" y="652">Barbell. Thin middle band.</text>
-
-          <text class="jm-name" x="58" y="866">RSI AI</text>
-          <text class="jm-cap" x="58" y="884">Human core, trust band, agents.</text>
-        </svg>
+        <section class="stage">
+          <h3>Post-AI</h3>
+          <span class="tag">Coordination moves</span>
+          <div class="pyr" aria-hidden="true">
+            <div class="layer l2 core">C-suite · sets targets</div>
+            <div class="layer l3 thin">Agent supervisors · thin band</div>
+            <div class="layer l5 agent">Agents · routing, status, escalation, allocation</div>
+            <div class="layer l5">Frontline</div>
+          </div>
+          <p>Agents take the coordination work. Supervisors own the thin band.</p>
+        </section>
       </div>
-
-      <p class="stall-copy">The Stall loops on itself. The only way out is the exit ramp: retrofit the data trust layer, then rejoin the line just before Post-AI. This is my working view, not a statistic.</p>
     </figure>
 
     <p>I don't think most of us are late because we lack a model. I think we stall when nobody can say, in plain words, who owns the truth.</p>
 
     <div class="self">
       <h2>A short self-check</h2>
-      <p>I wouldn't start with the tools. I'd start with the system. First principles, then the questions.</p>
-
-      <h3>Step 1 · Draw the system first</h3>
-      <p>Pick one real decision your team makes. Map it end to end, from the raw data to the moment value is produced. Don't tidy it up. Draw what actually happens.</p>
-      <p>Then count three things:</p>
-      <div class="counts">
-        <div class="count"><b>Hops</b><span>How many hops the data takes before anyone acts on it.</span></div>
-        <div class="count"><b>People</b><span>How many people touch it along the way.</span></div>
-        <div class="count"><b>Systems</b><span>How many systems it passes through.</span></div>
-      </div>
-      <p>This matters because every hop, hand-off and system is a place where clean data can quietly become confident-but-wrong data, and where a threshold or owner may be missing.</p>
-
-      <figure class="map" aria-labelledby="map-title" aria-describedby="map-desc">
-        <figcaption id="map-title">A sample map, not your map</figcaption>
-        <p class="note">One decision, drawn simply. Count the hops between each stop.</p>
-        <p id="map-desc" class="sr-only">Sample decision map with five stops and four hops. Hop 1 goes from the source, raw data, to the first system. Hop 2 goes from that system to a person. Hop 3 goes from the person to a second system. Hop 4 goes from the second system to the decision, where value is produced. The sample has 4 hops, 1 person, and 2 systems.</p>
-        <div class="map-flow" aria-hidden="true">
-          <div class="map-node"><span class="k">Source</span><span class="n">Raw data</span></div>
-          <div class="map-hop"><span class="arr">→</span><span class="hn">Hop 1</span></div>
-          <div class="map-node sys"><span class="k">System</span><span class="n">First system</span></div>
-          <div class="map-hop"><span class="arr">→</span><span class="hn">Hop 2</span></div>
-          <div class="map-node person"><span class="k">Person</span><span class="n">Someone touches it</span></div>
-          <div class="map-hop"><span class="arr">→</span><span class="hn">Hop 3</span></div>
-          <div class="map-node sys"><span class="k">System</span><span class="n">Second system</span></div>
-          <div class="map-hop"><span class="arr">→</span><span class="hn">Hop 4</span></div>
-          <div class="map-node decide"><span class="k">Decision</span><span class="n">Value is produced</span></div>
-        </div>
-        <p class="map-tally">In this sample: <b>4 hops</b>, <b>1 person</b>, <b>2 systems</b>. Your real map is the one that counts.</p>
-      </figure>
-
-      <h3>Step 2 · Ask these once the map is drawn</h3>
-      <p>Yes or no is enough. Use the map. These are about where a team sits, not about how clever the tools are.</p>
+      <p>Draw one real decision end to end and count the hops, the people, and the systems the data passes through before it produces value.</p>
       <ol>
-        <li>At which hop could you trace where this number came from?</li>
-        <li>Is there a named person who signs off when the data is wrong?</li>
-        <li>If a number is stale, does anything stop it from moving to the next hop?</li>
-        <li>When the system is unsure, is there a named path for the exception?</li>
-        <li>Who owns the threshold that lets the decision go through?</li>
+        <li>Can you trace where this number came from?</li>
+        <li>If it is wrong or stale, does anything stop it before someone acts?</li>
+        <li>Is there a named person who owns that stop?</li>
       </ol>
     </div>
 
