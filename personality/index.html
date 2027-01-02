@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personality Type Test (MBTI-style) · Gaurav Gupta</title>
-<meta name="description" content="A free, private personality type test. About 5 minutes. Your answers stay on your device.">
-<meta property="og:title" content="Personality Type Test (MBTI-style)">
-<meta property="og:description" content="A free, private personality sketch. About 5 minutes. Your answers stay on your device.">
+<title>Four-Letter Personality Snapshot · Gaurav Gupta</title>
+<meta name="description" content="A free, private four-letter personality snapshot. About 5 minutes. Your answers stay on your device.">
+<meta property="og:title" content="Four-Letter Personality Snapshot">
+<meta property="og:description" content="A free, private personality snapshot. About 5 minutes. Your answers stay on your device.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://telecom-guy.github.io/personality/">
 <meta property="og:image" content="https://telecom-guy.github.io/og-image.png">
 <meta property="og:image:alt" content="Gaurav Gupta">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Personality Type Test (MBTI-style)">
-<meta name="twitter:description" content="A free, private personality sketch. About 5 minutes. Your answers stay on your device.">
+<meta name="twitter:title" content="Four-Letter Personality Snapshot">
+<meta name="twitter:description" content="A free, private personality snapshot. About 5 minutes. Your answers stay on your device.">
 <meta name="twitter:image" content="https://telecom-guy.github.io/og-image.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><text x='16' y='22' text-anchor='middle' font-size='14' fill='white' font-family='sans-serif'>GG</text></svg>">
 <script>
@@ -75,6 +75,7 @@ main{padding:36px 0 48px}
 h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;line-height:1.1;margin-top:8px}
 .lede,.privacy,.lens{color:var(--ink-2);margin-top:14px}
 .privacy{font-weight:700;color:var(--ink)}
+.privacy-note,.disclaimer{margin-top:14px;color:var(--ink-2);font-size:.92rem}
 .card{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .progress-wrap{margin-top:8px}
@@ -137,8 +138,12 @@ footer p+p{margin-top:8px}
 
 <main class="wrap">
   <section id="intro">
-    <h1>Personality Type Test (MBTI-style)</h1>
+    <h1>Four-Letter Personality Snapshot</h1>
     <p class="lede">Thirty-two short choices, about 5 minutes. You get a four-letter sketch of how you tend to get energy, take in information, decide, and handle structure.</p>
+    <p class="privacy-note">Privacy: answers stay on this device. This page uses no analytics, no cookies, and no third-party requests. Unfinished progress is kept in this browser only so you can resume. Clear my data removes it.</p>
+    <div class="actions">
+      <button class="btn btn-ghost" id="clear-data" type="button">Clear my data</button>
+    </div>
     <ul class="trust">
       <li><b>Private.</b> Nothing leaves your device.</li>
       <li><b>Free.</b> No sign-up and no email.</li>
@@ -182,9 +187,10 @@ footer p+p{margin-top:8px}
 
   <section id="results" class="hidden">
     <div class="eyebrow">Your result</div>
-    <h1>Personality Type Test (MBTI-style)</h1>
+    <h1>Four-Letter Personality Snapshot</h1>
     <div class="type" id="type"></div>
-    <p class="lens">A type test is a lens, not a verdict. This sketch comes from the answers you just gave.</p>
+    <p class="lens">A type snapshot is a lens, not a verdict. This sketch comes from the answers you just gave.</p>
+    <p class="disclaimer">For fun and self-reflection only. Not a psychological, clinical, or professional assessment, and not for hiring, admissions, or other decisions about people. No guarantee of accuracy.</p>
     <div class="card" id="axes"></div>
     <div class="card desc" id="desc"></div>
     <div class="actions">
@@ -203,7 +209,8 @@ footer p+p{margin-top:8px}
 
 <footer>
   <div class="wrap">
-    <p>Questions from the Open Extended Jungian Type Scales 1.2 by Eric Jorgenson, Open-Source Psychometrics Project. The items are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>. This page presents those items as an interactive test and adds original scoring display and type notes. The OEJTS material on this page is offered under the same license. No guarantee of reliability or accuracy. Not affiliated with the Myers-Briggs Type Indicator.</p>
+    <p>For fun and self-reflection only. Not a psychological, clinical, or professional assessment, and not for hiring, admissions, or other decisions about people. No guarantee of accuracy.</p>
+    <p>Privacy: answers stay on this device. No analytics, cookies, or third-party requests. Resume uses this browser’s local storage only.</p>
     <p><a href="https://telecom-guy.github.io/">Gaurav Gupta · Portfolio</a></p>
   </div>
 </footer>
@@ -211,38 +218,38 @@ footer p+p{margin-top:8px}
 <script>
 (function(){
   var ITEMS = [
-    ["makes lists","relies on memory"],
-    ["sceptical","wants to believe"],
-    ["bored by time alone","needs time alone"],
-    ["accepts things as they are","unsatisfied with the ways things are"],
-    ["keeps a clean room","just puts stuff where ever"],
-    ["thinks \"robotic\" is an insult","strives to have a mechanical mind"],
-    ["energetic","mellow"],
-    ["prefer to take multiple choice test","prefer essay answers"],
-    ["chaotic","organized"],
-    ["easily hurt","thick-skinned"],
-    ["works best in groups","works best alone"],
-    ["focused on the present","focused on the future"],
-    ["plans far ahead","plans at the last minute"],
-    ["wants people's respect","wants their love"],
-    ["gets worn out by parties","gets fired up by parties"],
-    ["fits in","stands out"],
-    ["keeps options open","commits"],
-    ["wants to be good at fixing things","wants to be good at fixing people"],
-    ["talks more","listens more"],
-    ["when describing an event, will tell people what happened","when describing an event, will tell people what it meant"],
-    ["gets work done right away","procrastinates"],
-    ["follows the heart","follows the head"],
-    ["stays at home","goes out on the town"],
-    ["wants the big picture","wants the details"],
-    ["improvises","prepares"],
-    ["bases morality on justice","bases morality on compassion"],
-    ["finds it difficult to yell very loudly","yelling to others when they are far away comes naturally"],
-    ["theoretical","empirical"],
-    ["works hard","plays hard"],
-    ["uncomfortable with emotions","values emotions"],
-    ["likes to perform in front of other people","avoids public speaking"],
-    ["likes to know \"who?\", \"what?\", \"when?\"","likes to know \"why?\""]
+    ["I do my best thinking after the room has gone quiet","I do my best thinking while talking it through with someone","EI",true],
+    ["A free Saturday often turns into plans with other people","A free Saturday often turns into time on my own","EI",false],
+    ["In a new group, I wait to see how people are","In a new group, I start the conversation","EI",true],
+    ["I get a lift from a busy shared workspace","I get a lift from a quiet corner","EI",false],
+    ["After a crowded day, I want the evening to myself","After a crowded day, I still want company","EI",true],
+    ["I would rather call than send a long message","I would rather send a long message than call","EI",false],
+    ["I keep most updates to a few close people","I share updates with a wide circle","EI",true],
+    ["I volunteer to host when friends are deciding where to meet","I am happier when someone else hosts","EI",false],
+    ["When a plan changes, I first ask what is true right now","When a plan changes, I first ask what it could become","SN",true],
+    ["I remember a trip by the feeling and the possibilities it opened","I remember a trip by the places, times, and details","SN",false],
+    ["I trust a method that has already worked","I trust a method that might work better","SN",true],
+    ["I enjoy questions that have no settled answer yet","I enjoy questions that can be checked against facts","SN",false],
+    ["I follow a recipe closely the first time","I treat a recipe as a starting point","SN",true],
+    ["I notice themes across different stories","I notice the specific facts in each story","SN",false],
+    ["I want the next step spelled out","I want the overall direction and room to fill it in","SN",true],
+    ["I get restless when work stays on familiar ground","I get steady when work stays on familiar ground","SN",false],
+    ["If a friend asks for advice, I start with what is fair and workable","If a friend asks for advice, I start with how they feel about it","TF",false],
+    ["I would rather keep the peace than win the point","I would rather settle the point than leave it fuzzy","TF",true],
+    ["A hard message should be clear, even if it stings","A hard message should be gentle, even if it takes longer","TF",false],
+    ["I decide with the people affected in mind","I decide with the rules and tradeoffs in mind","TF",true],
+    ["I can set a personal preference aside if the case is stronger","I find it hard to set a personal preference aside","TF",false],
+    ["Praise matters to me more than a precise critique","A precise critique matters to me more than praise","TF",true],
+    ["In a disagreement, I look for the inconsistency","In a disagreement, I look for what each person needs","TF",false],
+    ["I judge a choice by whether it feels right for the people involved","I judge a choice by whether it holds up under scrutiny","TF",true],
+    ["I like the week mapped out before Monday","I like to see how the week unfolds","JP",false],
+    ["I often start a task and adjust as I go","I often finish the plan before I start the task","JP",true],
+    ["An open decision bothers me until it is settled","An open decision feels fine until I need to choose","JP",false],
+    ["I keep spare time unscheduled","I fill spare time with a plan","JP",true],
+    ["I pack the night before a trip","I pack close to when I leave","JP",false],
+    ["I switch tasks when something more interesting appears","I stay with the task I already started","JP",true],
+    ["I like a clear deadline","I like room to change the deadline","JP",false],
+    ["I leave options open as long as I can","I close options once I have enough to decide","JP",true]
   ];
   var TYPES = {
     ISTJ:{s:"You tend to be steady, practical, and careful with commitments.",b:"A plan can stay in place after the facts have changed.",g:"Before you lock a plan, name one assumption and check it."},
@@ -271,12 +278,12 @@ footer p+p{margin-top:8px}
     + '<h3>How scoring works</h3>'
     + '<p>Each answer nudges one of the four axes. The percentage bar shows how strongly your answers lean toward one side. A score near the middle means the answers did not pull hard either way.</p>'
     + '<h3>How accurate it is</h3>'
-    + '<p>This page uses OEJTS, an open, research-based test. In its author’s published comparison, it performed reasonably against other online type tests. That is not a guarantee. Any four-letter type test, the official Myers-Briggs test included, often gives a different letter when you retake it, especially when an axis is near 50/50. Treat a 45–55% axis as a bit of both.</p>'
-    + '<p>Researchers mostly use the Big Five traits when they study personality. A type test is best as a lens for self-reflection, not for hiring and not as a label.</p>'
+    + '<p>These are original questions. They have not been validated as a clinical or professional measure. Treat a result as a conversation starter, not a verdict. A retake can land on a different letter, especially when an axis is near 50/50. Treat a 45–55% axis as a bit of both.</p>'
     + '<h3>Privacy</h3>'
-    + '<p>Your answers stay on this device. Nothing is sent anywhere. Unfinished progress can stay in this browser so you can resume or start over.</p>';
+    + '<p>Answers stay on this device. This page uses no analytics, no cookies, and no third-party requests. Unfinished progress is kept in this browser only so you can resume. Clear my data removes it.</p>';
 
-  var STORE = 'personality-progress-v1';
+  var STORE = 'personality-progress-v2';
+  try { localStorage.removeItem('personality-progress-v1'); } catch (e) {}
   var answers = new Array(32).fill(null);
   var index = 0;
   var lastResult = null;
@@ -358,11 +365,12 @@ footer p+p{margin-top:8px}
   function q(i){ return answers[i - 1]; }
 
   function score(){
-    var IE = 30 - q(3) - q(7) - q(11) + q(15) - q(19) + q(23) + q(27) - q(31);
-    var SN = 12 + q(4) + q(8) + q(12) + q(16) + q(20) - q(24) - q(28) + q(32);
-    var FT = 30 - q(2) + q(6) + q(10) - q(14) - q(18) + q(22) - q(26) - q(30);
-    var JP = 18 + q(1) + q(5) - q(9) + q(13) - q(17) + q(21) - q(25) + q(29);
-    return {IE:IE, SN:SN, FT:FT, JP:JP};
+    var raw = {EI:0, SN:0, TF:0, JP:0};
+    for (var i = 0; i < 32; i++){
+      var ans = answers[i];
+      raw[ITEMS[i][2]] += ITEMS[i][3] ? ans : (6 - ans);
+    }
+    return raw;
   }
 
   function lean(scoreValue, highLetter, lowLetter, highName, lowName, highLine, lowLine){
@@ -380,9 +388,9 @@ footer p+p{margin-top:8px}
   function finish(){
     var s = score();
     var axes = [
-      lean(s.IE, 'E', 'I', 'Extraversion', 'Introversion', 'your answers lean toward getting energy from people and activity.', 'your answers lean toward getting energy from quieter time.'),
+      lean(s.EI, 'E', 'I', 'Extraversion', 'Introversion', 'your answers lean toward getting energy from people and activity.', 'your answers lean toward getting energy from quieter time.'),
       lean(s.SN, 'N', 'S', 'Intuition', 'Sensing', 'your answers lean toward patterns and possibilities before details.', 'your answers lean toward concrete facts and what is already known.'),
-      lean(s.FT, 'T', 'F', 'Thinking', 'Feeling', 'your answers lean toward deciding by logic and consistency.', 'your answers lean toward deciding by values and the effect on people.'),
+      lean(s.TF, 'T', 'F', 'Thinking', 'Feeling', 'your answers lean toward deciding by logic and consistency.', 'your answers lean toward deciding by values and the effect on people.'),
       lean(s.JP, 'P', 'J', 'Perceiving', 'Judging', 'your answers lean toward keeping options open and adapting.', 'your answers lean toward plans, closure, and a settled structure.')
     ];
     var type = axes.map(function(a){ return a.letter; }).join('');
@@ -464,7 +472,7 @@ footer p+p{margin-top:8px}
       note.classList.remove('hidden');
     }
     if (navigator.share) {
-      navigator.share({title: 'Personality Type Test (MBTI-style)', text: text, url: url}).catch(function(){});
+      navigator.share({title: 'Four-Letter Personality Snapshot', text: text, url: url}).catch(function(){});
       return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -485,11 +493,19 @@ footer p+p{margin-top:8px}
     show('intro');
     offerResume();
   });
+  document.getElementById('clear-data').addEventListener('click', function(){
+    answers = new Array(32).fill(null);
+    index = 0;
+    lastResult = null;
+    clearProgress();
+    document.getElementById('resume-card').classList.add('hidden');
+    show('intro');
+  });
   offerResume();
   document.getElementById('download').addEventListener('click', function(){
     if (!lastResult) return;
     var lines = [
-      'Personality Type Test (MBTI-style)',
+      'Four-Letter Personality Snapshot',
       'Type: ' + lastResult.type,
       ''
     ];
