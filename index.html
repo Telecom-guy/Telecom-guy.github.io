@@ -152,6 +152,11 @@ body a.stat.stat:hover,body a.stat.stat:focus-visible,body.js a.stat.reveal.visi
 .stat-go{display:inline-block;margin-left:6px;color:var(--accent);opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}
 a.stat:hover .stat-go,a.stat:focus-visible .stat-go{opacity:1;transform:none}
 @media(hover:none){.stat-go{opacity:.7;transform:none}}
+.personality-link{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);color:inherit}
+.personality-link:hover,.personality-link:focus-visible{border-color:var(--accent)}
+.personality-link b{display:block;color:var(--ink);font-size:1rem}
+.personality-link span{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.personality-link .go{color:var(--accent);font-weight:700;white-space:nowrap}
 
 /* sections */
 section{padding:88px 0}
@@ -458,6 +463,7 @@ body.js .reveal.visible{opacity:1;transform:none}
       <a href="#capabilities">Capabilities</a>
       <a href="#projects">Projects</a>
       <a href="#education">Education</a>
+      <a href="personality/">Personality test</a>
     </div>
     <div class="nav-right">
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
@@ -505,6 +511,11 @@ body.js .reveal.visible{opacity:1;transform:none}
       <a class="stat reveal" href="#capabilities" title="See AI capabilities"><div class="stat-num grad-text" data-count="75">75</div><div class="stat-label">Custom AI skills &amp; agents<span class="stat-go">→</span></div></a>
       <a class="stat reveal" href="#roadmap" title="See impact on the roadmap"><div class="stat-num grad-text" data-count="1860" data-prefix="~">~1,860</div><div class="stat-label">Engineering hours saved / year<span class="stat-go">→</span></div></a>
     </div>
+
+    <a class="personality-link" href="personality/">
+      <div><b>Take the personality test</b><span>A private MBTI-style sketch. Your answers never leave this device.</span></div>
+      <span class="go">Start →</span>
+    </a>
 
     <div class="journey reveal" aria-hidden="true">
       <div class="journey-title"><span>Skill journey</span><span class="j-ticker">GG ▲ +1,860 hrs/yr</span></div>
