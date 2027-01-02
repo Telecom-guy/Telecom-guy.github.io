@@ -4,8 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Personality Type Test (MBTI-style) · Gaurav Gupta</title>
-<meta name="description" content="A private, on-device personality type test. Your answers never leave this device.">
-<meta name="robots" content="noindex">
+<meta name="description" content="A free, private personality type test. About 5 minutes. Your answers stay on your device.">
+<meta property="og:title" content="Personality Type Test (MBTI-style)">
+<meta property="og:description" content="A free, private personality sketch. About 5 minutes. Your answers stay on your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://telecom-guy.github.io/personality/">
+<meta property="og:image" content="https://telecom-guy.github.io/og-image.png">
+<meta property="og:image:alt" content="Gaurav Gupta">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Personality Type Test (MBTI-style)">
+<meta name="twitter:description" content="A free, private personality sketch. About 5 minutes. Your answers stay on your device.">
+<meta name="twitter:image" content="https://telecom-guy.github.io/og-image.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><text x='16' y='22' text-anchor='middle' font-size='14' fill='white' font-family='sans-serif'>GG</text></svg>">
 <script>
 (function(){var t=null;try{t=sessionStorage.getItem('theme');}catch(e){}
@@ -52,9 +61,9 @@ body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;colo
 a{color:var(--accent);text-decoration:none}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 .nav{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
-.nav .bar{display:flex;align-items:center;gap:12px;height:64px}
-.brand{font-weight:800;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-.brand-dot{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800}
+.nav .bar{display:flex;align-items:center;gap:12px;height:52px}
+.brand{font-weight:650;color:var(--ink-2);letter-spacing:-.01em;font-size:.92rem}
+.brand-dot{display:none}
 .nav-right{margin-left:auto;display:flex;gap:10px;align-items:center}
 .icon-btn,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
 .icon-btn{width:38px;height:38px;border-radius:999px;display:grid;place-items:center}
@@ -76,9 +85,19 @@ h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;line-height:1.1;marg
 .pole{background:var(--surface-2);border-radius:14px;padding:14px;color:var(--ink);font-weight:650;min-height:84px}
 .pole small{display:block;color:var(--muted);font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
-.scale button{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.scale button{min-height:64px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1.15rem;font-weight:750;cursor:pointer;touch-action:manipulation}
+.trust{list-style:none;margin-top:18px;display:grid;gap:10px}
+.trust li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink-2)}
+.trust b{color:var(--ink)}
+.plug{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--ink-2);font-size:.95rem}
+.plug a{font-weight:700}
+.share-note{margin-top:8px;color:var(--ink-2);font-size:.88rem}
+section.view{animation:rise .28s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .scale button:hover,.scale button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .hint{margin-top:10px;color:var(--ink-2);font-size:.88rem}
+.portfolio-back{margin-top:18px;font-weight:700}
+.brand{font-size:.95rem}
 .type{font-size:clamp(2.4rem,8vw,4rem);letter-spacing:.08em;font-weight:800;margin-top:6px}
 .axis{margin-top:16px}
 .axis-top{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.92rem}
@@ -109,23 +128,32 @@ footer p+p{margin-top:8px}
 <body>
 <nav class="nav">
   <div class="wrap bar">
-    <a class="brand" href="../"><span class="brand-dot">GG</span>Gaurav Gupta</a>
+    <a class="brand" href="https://telecom-guy.github.io/">Gaurav Gupta</a>
     <div class="nav-right">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
-      <a class="btn btn-ghost" href="../">Home</a>
     </div>
   </div>
 </nav>
 
 <main class="wrap">
   <section id="intro">
-    <div class="eyebrow">Private · on this device</div>
     <h1>Personality Type Test (MBTI-style)</h1>
-    <p class="lede">Thirty-two short choices. You get a four-letter sketch of how you tend to get energy, take in information, decide, and handle structure.</p>
-    <p class="privacy">Your answers never leave this device. Nothing is sent or stored.</p>
-    <p class="lens">A type test is a lens, not a verdict.</p>
+    <p class="lede">Thirty-two short choices, about 5 minutes. You get a four-letter sketch of how you tend to get energy, take in information, decide, and handle structure.</p>
+    <ul class="trust">
+      <li><b>Private.</b> Nothing leaves your device.</li>
+      <li><b>Free.</b> No sign-up and no email.</li>
+      <li><b>Honest.</b> A lens, not a verdict. The note below says how accurate that lens is.</li>
+    </ul>
     <div class="actions">
       <button class="btn btn-primary" id="start" type="button">Start the test</button>
+    </div>
+    <div class="card hidden" id="resume-card">
+      <p><b>Resume or start over?</b></p>
+      <p class="hint">This browser still has an unfinished test. It was not sent anywhere.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="resume" type="button">Resume</button>
+        <button class="btn btn-ghost" id="start-over" type="button">Start over</button>
+      </div>
     </div>
     <details id="how-intro">
       <summary>How this works and how accurate it is</summary>
@@ -135,7 +163,7 @@ footer p+p{margin-top:8px}
 
   <section id="quiz" class="hidden" aria-live="polite">
     <div class="progress-wrap">
-      <div class="progress-meta"><span id="step-label">Question 1 of 32</span><span id="step-pct">3%</span></div>
+      <div class="progress-meta"><span id="step-label">Question 1 of 32</span><span>about 5 minutes</span></div>
       <div class="progress" aria-hidden="true"><span id="bar"></span></div>
     </div>
     <div class="card">
@@ -161,8 +189,11 @@ footer p+p{margin-top:8px}
     <div class="card desc" id="desc"></div>
     <div class="actions">
       <button class="btn btn-primary" id="download" type="button">Download my result</button>
+      <button class="btn btn-ghost" id="share" type="button">Share my type</button>
       <button class="btn btn-ghost" id="retake" type="button">Retake</button>
     </div>
+    <p class="share-note hidden" id="share-note"></p>
+    <div class="plug">Made by Gaurav Gupta. I build practical AI tools that respect your privacy. <a href="https://telecom-guy.github.io/">See my work →</a></div>
     <details id="how-results">
       <summary>How this works and how accurate it is</summary>
       <div class="how"></div>
@@ -173,7 +204,7 @@ footer p+p{margin-top:8px}
 <footer>
   <div class="wrap">
     <p>Questions from the Open Extended Jungian Type Scales 1.2 by Eric Jorgenson, Open-Source Psychometrics Project. The items are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>. This page presents those items as an interactive test and adds original scoring display and type notes. The OEJTS material on this page is offered under the same license. No guarantee of reliability or accuracy. Not affiliated with the Myers-Briggs Type Indicator.</p>
-    <p><a href="../">Back to home</a></p>
+    <p><a href="https://telecom-guy.github.io/">Gaurav Gupta · Portfolio</a></p>
   </div>
 </footer>
 
@@ -243,14 +274,45 @@ footer p+p{margin-top:8px}
     + '<p>This page uses OEJTS, an open, research-based test. In its author’s published comparison, it performed reasonably against other online type tests. That is not a guarantee. Any four-letter type test, the official Myers-Briggs test included, often gives a different letter when you retake it, especially when an axis is near 50/50. Treat a 45–55% axis as a bit of both.</p>'
     + '<p>Researchers mostly use the Big Five traits when they study personality. A type test is best as a lens for self-reflection, not for hiring and not as a label.</p>'
     + '<h3>Privacy</h3>'
-    + '<p>Your answers stay on this device. Nothing is sent or stored.</p>';
+    + '<p>Your answers stay on this device. Nothing is sent anywhere. Unfinished progress can stay in this browser so you can resume or start over.</p>';
 
+  var STORE = 'personality-progress-v1';
   var answers = new Array(32).fill(null);
   var index = 0;
   var lastResult = null;
+  var lockUntil = 0;
+  var press = null;
   var intro = document.getElementById('intro');
   var quiz = document.getElementById('quiz');
   var results = document.getElementById('results');
+
+  function locked(){ return Date.now() < lockUntil; }
+  function lock(ms){ lockUntil = Date.now() + (ms || 500); }
+  function saveProgress(){
+    try { localStorage.setItem(STORE, JSON.stringify({answers: answers, index: index})); } catch (e) {}
+  }
+  function clearProgress(){
+    try { localStorage.removeItem(STORE); } catch (e) {}
+  }
+  function readProgress(){
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.answers) || data.answers.length !== 32) return null;
+      var started = data.answers.some(function(v){ return v !== null; });
+      if (!started) return null;
+      return data;
+    } catch (e) { return null; }
+  }
+  function markPress(kind, value){
+    press = {kind: kind, value: value};
+  }
+  function takePress(kind, value){
+    var ok = press && press.kind === kind && (value === undefined || press.value === value);
+    press = null;
+    return ok;
+  }
 
   document.querySelectorAll('.how').forEach(function(el){ el.innerHTML = HOW; });
 
@@ -267,7 +329,6 @@ footer p+p{margin-top:8px}
     document.getElementById('right').textContent = item[1];
     document.getElementById('step-label').textContent = 'Question ' + (index + 1) + ' of 32';
     var pct = Math.round(((index) / 32) * 100);
-    document.getElementById('step-pct').textContent = pct + '%';
     document.getElementById('bar').style.width = pct + '%';
     var scale = document.getElementById('scale');
     scale.innerHTML = '';
@@ -277,15 +338,21 @@ footer p+p{margin-top:8px}
       btn.textContent = String(n);
       btn.setAttribute('aria-label', n === 1 ? '1, closer to ' + item[0] : n === 5 ? '5, closer to ' + item[1] : String(n));
       if (answers[index] === n) btn.setAttribute('aria-pressed', 'true');
-      btn.addEventListener('click', onAnswer.bind(null, n));
+      btn.addEventListener('pointerdown', function(){ markPress('answer', n); });
+      btn.addEventListener('click', function(e){ onAnswer(n, e); });
       scale.appendChild(btn);
     }
   }
 
-  function onAnswer(n){
+  function onAnswer(n, e){
+    var keyboard = e && e.detail === 0;
+    if (locked()) return;
+    if (!keyboard && !takePress('answer', n)) return;
+    press = null;
+    lock(500);
     answers[index] = n;
     if (index === 31) finish();
-    else { index += 1; renderQuestion(); }
+    else { index += 1; saveProgress(); renderQuestion(); }
   }
 
   function q(i){ return answers[i - 1]; }
@@ -333,24 +400,92 @@ footer p+p{margin-top:8px}
       + '<p><b>Strengths.</b> ' + d.s + '</p>'
       + '<p><b>Blind spot.</b> ' + d.b + '</p>'
       + '<p><b>One growth tip.</b> ' + d.g + '</p>';
+    clearProgress();
     show('results');
   }
 
-  document.getElementById('start').addEventListener('click', function(){
+  function beginFresh(){
+    answers = new Array(32).fill(null);
     index = 0;
+    lastResult = null;
+    clearProgress();
+    document.getElementById('resume-card').classList.add('hidden');
+    lock(500);
+    show('quiz');
+    renderQuestion();
+  }
+
+  function offerResume(){
+    var saved = readProgress();
+    var card = document.getElementById('resume-card');
+    if (!saved) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+  }
+
+  document.getElementById('start').addEventListener('pointerdown', function(){ markPress('start'); });
+  document.getElementById('start').addEventListener('click', function(e){
+    if (locked()) return;
+    if (!(e && e.detail === 0) && !takePress('start')) return;
+    beginFresh();
+  });
+  document.getElementById('resume').addEventListener('pointerdown', function(){ markPress('resume'); });
+  document.getElementById('resume').addEventListener('click', function(e){
+    if (locked()) return;
+    if (!(e && e.detail === 0) && !takePress('resume')) return;
+    var saved = readProgress();
+    if (!saved) { beginFresh(); return; }
+    answers = saved.answers;
+    index = Math.max(0, Math.min(31, saved.index || 0));
+    lock(500);
     show('quiz');
     renderQuestion();
   });
-  document.getElementById('back').addEventListener('click', function(){
-    if (index === 0) show('intro');
-    else { index -= 1; renderQuestion(); }
+  document.getElementById('start-over').addEventListener('pointerdown', function(){ markPress('start-over'); });
+  document.getElementById('start-over').addEventListener('click', function(e){
+    if (locked()) return;
+    if (!(e && e.detail === 0) && !takePress('start-over')) return;
+    beginFresh();
+  });
+  document.getElementById('back').addEventListener('pointerdown', function(){ markPress('back'); });
+  document.getElementById('back').addEventListener('click', function(e){
+    if (locked()) return;
+    if (!(e && e.detail === 0) && !takePress('back')) return;
+    lock(400);
+    if (index === 0) { show('intro'); offerResume(); }
+    else { index -= 1; saveProgress(); renderQuestion(); }
+  });
+  document.getElementById('share').addEventListener('click', function(){
+    if (!lastResult) return;
+    var url = 'https://telecom-guy.github.io/personality/';
+    var text = 'My personality type is ' + lastResult.type + '.';
+    var note = document.getElementById('share-note');
+    function copied(){
+      note.textContent = 'Link copied. It includes only the type and the test page.';
+      note.classList.remove('hidden');
+    }
+    if (navigator.share) {
+      navigator.share({title: 'Personality Type Test (MBTI-style)', text: text, url: url}).catch(function(){});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + ' ' + url).then(copied).catch(function(){
+        note.textContent = text + ' ' + url;
+        note.classList.remove('hidden');
+      });
+      return;
+    }
+    note.textContent = text + ' ' + url;
+    note.classList.remove('hidden');
   });
   document.getElementById('retake').addEventListener('click', function(){
     answers = new Array(32).fill(null);
     index = 0;
     lastResult = null;
+    clearProgress();
     show('intro');
+    offerResume();
   });
+  offerResume();
   document.getElementById('download').addEventListener('click', function(){
     if (!lastResult) return;
     var lines = [
@@ -365,7 +500,7 @@ footer p+p{margin-top:8px}
     var d = TYPES[lastResult.type];
     lines.push('', 'Strengths: ' + d.s, 'Blind spot: ' + d.b, 'Growth tip: ' + d.g);
     lines.push('', 'A type test is a lens, not a verdict.');
-    lines.push('Your answers never leave this device. Nothing is sent or stored.');
+    lines.push('Your answers never leave this device. Nothing is sent anywhere.');
     var blob = new Blob([lines.join('\n')], {type:'text/plain'});
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
