@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personality Type Test (MBTI-style) · Gaurav Gupta</title>
+<meta name="description" content="A private, on-device personality type test. Your answers never leave this device.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><text x='16' y='22' text-anchor='middle' font-size='14' fill='white' font-family='sans-serif'>GG</text></svg>">
+<script>
+(function(){var t=null;try{t=sessionStorage.getItem('theme');}catch(e){}
+  if(!t){var h=new Date().getHours();t=(h>=7&&h<19)?'light':'dark';}
+  document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f8fb; --surface:#ffffff; --surface-2:#f1f4f9;
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+  --accent:#2563eb; --accent-2:#06b6d4; --accent-3:#8b5cf6;
+  --accent-soft:rgba(37,99,235,.09);
+  --amber:#d97706; --amber-soft:rgba(217,119,6,.1);
+  --grad:linear-gradient(120deg,var(--accent) 0%,var(--accent-2) 50%,var(--accent-3) 100%);
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --glass:rgba(255,255,255,.72);
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1220; --surface:#111a2e; --surface-2:#16213a;
+  --ink:#e6edf7; --ink-2:#c3cee0; --muted:#8b9ab3; --line:#1f2b45;
+  --accent:#60a5fa; --accent-2:#22d3ee; --accent-3:#a78bfa;
+  --accent-soft:rgba(96,165,250,.12);
+  --amber:#fbbf24; --amber-soft:rgba(251,191,36,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --glass:rgba(11,18,32,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b1220; --surface:#111a2e; --surface-2:#16213a;
+    --ink:#e6edf7; --ink-2:#c3cee0; --muted:#8b9ab3; --line:#1f2b45;
+    --accent:#60a5fa; --accent-2:#22d3ee; --accent-3:#a78bfa;
+    --accent-soft:rgba(96,165,250,.12);
+    --amber:#fbbf24; --amber-soft:rgba(251,191,36,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    --glass:rgba(11,18,32,.7);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav .bar{display:flex;align-items:center;gap:12px;height:64px}
+.brand{font-weight:800;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.brand-dot{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800}
+.nav-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.icon-btn,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
+.icon-btn{width:38px;height:38px;border-radius:999px;display:grid;place-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.92rem}
+.btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-ghost:hover,.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:36px 0 48px}
+.eyebrow{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;line-height:1.1;margin-top:8px}
+.lede,.privacy,.lens{color:var(--ink-2);margin-top:14px}
+.privacy{font-weight:700;color:var(--ink)}
+.card{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.progress-wrap{margin-top:8px}
+.progress-meta{display:flex;justify-content:space-between;color:var(--ink-2);font-size:.9rem;font-weight:600}
+.progress{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:8px}
+.progress > span{display:block;height:100%;width:0;background:var(--grad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pole{background:var(--surface-2);border-radius:14px;padding:14px;color:var(--ink);font-weight:650;min-height:84px}
+.pole small{display:block;color:var(--muted);font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.scale button{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.scale button:hover,.scale button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.hint{margin-top:10px;color:var(--ink-2);font-size:.88rem}
+.type{font-size:clamp(2.4rem,8vw,4rem);letter-spacing:.08em;font-weight:800;margin-top:6px}
+.axis{margin-top:16px}
+.axis-top{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.92rem}
+.bar{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px;display:flex}
+.bar i{display:block;height:100%}
+.bar .left{background:var(--accent)}
+.bar .right{background:var(--accent-2)}
+.axis p{margin-top:6px;color:var(--ink-2);font-size:.95rem}
+.near{margin-top:4px;color:var(--amber);font-weight:700;font-size:.88rem}
+.desc h2{font-size:1.15rem;margin-top:18px}
+.desc p{margin-top:6px;color:var(--ink-2)}
+details{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 16px 8px}
+summary{cursor:pointer;font-weight:750;padding:12px 0;color:var(--ink)}
+details h3{font-size:1rem;margin-top:12px}
+details p{margin-top:6px;color:var(--ink-2)}
+footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--ink-2);font-size:.86rem}
+footer p+p{margin-top:8px}
+.hidden{display:none}
+@media(max-width:600px){
+  .pair{grid-template-columns:1fr}
+  .pole{min-height:0}
+  .btn{width:100%}
+  .actions{flex-direction:column}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap bar">
+    <a class="brand" href="../"><span class="brand-dot">GG</span>Gaurav Gupta</a>
+    <div class="nav-right">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+      <a class="btn btn-ghost" href="../">Home</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="intro">
+    <div class="eyebrow">Private · on this device</div>
+    <h1>Personality Type Test (MBTI-style)</h1>
+    <p class="lede">Thirty-two short choices. You get a four-letter sketch of how you tend to get energy, take in information, decide, and handle structure.</p>
+    <p class="privacy">Your answers never leave this device. Nothing is sent or stored.</p>
+    <p class="lens">A type test is a lens, not a verdict.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="start" type="button">Start the test</button>
+    </div>
+    <details id="how-intro">
+      <summary>How this works and how accurate it is</summary>
+      <div class="how"></div>
+    </details>
+  </section>
+
+  <section id="quiz" class="hidden" aria-live="polite">
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="step-label">Question 1 of 32</span><span id="step-pct">3%</span></div>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Where are you between these two?</p>
+      <div class="pair">
+        <div class="pole"><small>1 · this side</small><span id="left"></span></div>
+        <div class="pole"><small>5 · this side</small><span id="right"></span></div>
+      </div>
+      <div class="scale" id="scale" role="group" aria-label="Choose from 1 to 5"></div>
+      <p class="hint">1 means the left side, 5 means the right side, and 3 means a bit of both.</p>
+      <div class="actions">
+        <button class="btn btn-ghost" id="back" type="button">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="eyebrow">Your result</div>
+    <h1>Personality Type Test (MBTI-style)</h1>
+    <div class="type" id="type"></div>
+    <p class="lens">A type test is a lens, not a verdict. This sketch comes from the answers you just gave.</p>
+    <div class="card" id="axes"></div>
+    <div class="card desc" id="desc"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="download" type="button">Download my result</button>
+      <button class="btn btn-ghost" id="retake" type="button">Retake</button>
+    </div>
+    <details id="how-results">
+      <summary>How this works and how accurate it is</summary>
+      <div class="how"></div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Questions from the Open Extended Jungian Type Scales 1.2 by Eric Jorgenson, Open-Source Psychometrics Project. The items are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>. This page presents those items as an interactive test and adds original scoring display and type notes. The OEJTS material on this page is offered under the same license. No guarantee of reliability or accuracy. Not affiliated with the Myers-Briggs Type Indicator.</p>
+    <p><a href="../">Back to home</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ITEMS = [
+    ["makes lists","relies on memory"],
+    ["sceptical","wants to believe"],
+    ["bored by time alone","needs time alone"],
+    ["accepts things as they are","unsatisfied with the ways things are"],
+    ["keeps a clean room","just puts stuff where ever"],
+    ["thinks \"robotic\" is an insult","strives to have a mechanical mind"],
+    ["energetic","mellow"],
+    ["prefer to take multiple choice test","prefer essay answers"],
+    ["chaotic","organized"],
+    ["easily hurt","thick-skinned"],
+    ["works best in groups","works best alone"],
+    ["focused on the present","focused on the future"],
+    ["plans far ahead","plans at the last minute"],
+    ["wants people's respect","wants their love"],
+    ["gets worn out by parties","gets fired up by parties"],
+    ["fits in","stands out"],
+    ["keeps options open","commits"],
+    ["wants to be good at fixing things","wants to be good at fixing people"],
+    ["talks more","listens more"],
+    ["when describing an event, will tell people what happened","when describing an event, will tell people what it meant"],
+    ["gets work done right away","procrastinates"],
+    ["follows the heart","follows the head"],
+    ["stays at home","goes out on the town"],
+    ["wants the big picture","wants the details"],
+    ["improvises","prepares"],
+    ["bases morality on justice","bases morality on compassion"],
+    ["finds it difficult to yell very loudly","yelling to others when they are far away comes naturally"],
+    ["theoretical","empirical"],
+    ["works hard","plays hard"],
+    ["uncomfortable with emotions","values emotions"],
+    ["likes to perform in front of other people","avoids public speaking"],
+    ["likes to know \"who?\", \"what?\", \"when?\"","likes to know \"why?\""]
+  ];
+  var TYPES = {
+    ISTJ:{s:"You tend to be steady, practical, and careful with commitments.",b:"A plan can stay in place after the facts have changed.",g:"Before you lock a plan, name one assumption and check it."},
+    ISFJ:{s:"You tend to notice what people need and follow through quietly.",b:"You may say yes after your own limit has passed.",g:"Practice one clear no, and say what you can do instead."},
+    INFJ:{s:"You tend to look for patterns in people and for what a situation means.",b:"A private conclusion can harden before anyone else hears it.",g:"Say the idea out loud while it is still easy to revise."},
+    INTJ:{s:"You tend to build a long view and judge a plan on whether it holds together.",b:"An efficient plan can skip the people who have to live with it.",g:"Ask who is affected before you treat the plan as finished."},
+    ISTP:{s:"You tend to stay calm, take things apart, and fix what is in front of you.",b:"Others may not hear the reasoning behind a quiet fix.",g:"Share the next step, not only the finished repair."},
+    ISFP:{s:"You tend to stay close to your values and respond to the moment in front of you.",b:"A hard conversation can wait too long in the name of peace.",g:"Name the value that is actually at stake."},
+    INFP:{s:"You tend to care about meaning and stay loyal to what matters to you.",b:"Waiting for the perfect start can stall a good idea.",g:"Make a small version and revise it after you see it."},
+    INTP:{s:"You tend to take an idea apart until the model makes sense.",b:"The theory can keep growing after it is useful enough to test.",g:"Try one idea in the real setting before you refine it again."},
+    ESTP:{s:"You tend to act quickly and read what is happening in the room.",b:"The next move can start before the last one is closed.",g:"Write down the one thing that still needs finishing."},
+    ESFP:{s:"You tend to bring warmth and make the work feel human.",b:"A dull but necessary detail can keep getting postponed.",g:"Finish one unglamorous task before the next lively one."},
+    ENFP:{s:"You tend to connect people with possibilities and fresh angles.",b:"More threads can start than you can carry.",g:"Pick one thread and finish it before you open another."},
+    ENTP:{s:"You tend to spot options and question a plan that has gone stale.",b:"The debate can continue after a decision is due.",g:"Choose, then reopen the choice only if new facts appear."},
+    ESTJ:{s:"You tend to organize the work and push it toward done.",b:"A different pace can look like a lack of care.",g:"Ask what someone needs before you set the deadline."},
+    ESFJ:{s:"You tend to hold a group together and remember what people value.",b:"Disagreement can feel like the relationship is at risk.",g:"Separate the person from the decision in front of you."},
+    ENFJ:{s:"You tend to draw out other people's strengths and keep the group moving.",b:"You may carry a load that was never only yours.",g:"Ask before you step in to rescue."},
+    ENTJ:{s:"You tend to set a direction and drive a hard goal.",b:"The pace can outrun the trust the goal needs.",g:"Explain the why before the next push."}
+  };
+  var HOW = ''
+    + '<h3>What the four letters mean</h3>'
+    + '<p><b>E / I</b> is about where you get energy. Extraversion leans toward people and activity, like feeling more awake after a lively meeting. Introversion leans toward quieter time, like needing a walk alone after that same meeting.</p>'
+    + '<p><b>S / N</b> is about how you take in information. Sensing leans toward concrete facts, like wanting the actual numbers from last week. Intuition leans toward patterns and possibilities, like asking what those numbers might mean next month.</p>'
+    + '<p><b>T / F</b> is about how you decide. Thinking leans toward logic and consistency, like choosing the option that holds up on the criteria. Feeling leans toward values and impact on people, like asking who will carry the cost of that choice.</p>'
+    + '<p><b>J / P</b> is about how you approach structure. Judging leans toward a plan and closure, like wanting the weekend settled by Thursday. Perceiving leans toward keeping options open, like leaving Saturday free until you see how the week feels.</p>'
+    + '<h3>How scoring works</h3>'
+    + '<p>Each answer nudges one of the four axes. The percentage bar shows how strongly your answers lean toward one side. A score near the middle means the answers did not pull hard either way.</p>'
+    + '<h3>How accurate it is</h3>'
+    + '<p>This page uses OEJTS, an open, research-based test. In its author’s published comparison, it performed reasonably against other online type tests. That is not a guarantee. Any four-letter type test, the official Myers-Briggs test included, often gives a different letter when you retake it, especially when an axis is near 50/50. Treat a 45–55% axis as a bit of both.</p>'
+    + '<p>Researchers mostly use the Big Five traits when they study personality. A type test is best as a lens for self-reflection, not for hiring and not as a label.</p>'
+    + '<h3>Privacy</h3>'
+    + '<p>Your answers stay on this device. Nothing is sent or stored.</p>';
+
+  var answers = new Array(32).fill(null);
+  var index = 0;
+  var lastResult = null;
+  var intro = document.getElementById('intro');
+  var quiz = document.getElementById('quiz');
+  var results = document.getElementById('results');
+
+  document.querySelectorAll('.how').forEach(function(el){ el.innerHTML = HOW; });
+
+  function show(view){
+    intro.classList.toggle('hidden', view !== 'intro');
+    quiz.classList.toggle('hidden', view !== 'quiz');
+    results.classList.toggle('hidden', view !== 'results');
+    window.scrollTo(0, 0);
+  }
+
+  function renderQuestion(){
+    var item = ITEMS[index];
+    document.getElementById('left').textContent = item[0];
+    document.getElementById('right').textContent = item[1];
+    document.getElementById('step-label').textContent = 'Question ' + (index + 1) + ' of 32';
+    var pct = Math.round(((index) / 32) * 100);
+    document.getElementById('step-pct').textContent = pct + '%';
+    document.getElementById('bar').style.width = pct + '%';
+    var scale = document.getElementById('scale');
+    scale.innerHTML = '';
+    for (var n = 1; n <= 5; n++){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(n);
+      btn.setAttribute('aria-label', n === 1 ? '1, closer to ' + item[0] : n === 5 ? '5, closer to ' + item[1] : String(n));
+      if (answers[index] === n) btn.setAttribute('aria-pressed', 'true');
+      btn.addEventListener('click', onAnswer.bind(null, n));
+      scale.appendChild(btn);
+    }
+  }
+
+  function onAnswer(n){
+    answers[index] = n;
+    if (index === 31) finish();
+    else { index += 1; renderQuestion(); }
+  }
+
+  function q(i){ return answers[i - 1]; }
+
+  function score(){
+    var IE = 30 - q(3) - q(7) - q(11) + q(15) - q(19) + q(23) + q(27) - q(31);
+    var SN = 12 + q(4) + q(8) + q(12) + q(16) + q(20) - q(24) - q(28) + q(32);
+    var FT = 30 - q(2) + q(6) + q(10) - q(14) - q(18) + q(22) - q(26) - q(30);
+    var JP = 18 + q(1) + q(5) - q(9) + q(13) - q(17) + q(21) - q(25) + q(29);
+    return {IE:IE, SN:SN, FT:FT, JP:JP};
+  }
+
+  function lean(scoreValue, highLetter, lowLetter, highName, lowName, highLine, lowLine){
+    var highPct = Math.round(((scoreValue - 8) / 32) * 100);
+    var letter = scoreValue > 24 ? highLetter : lowLetter;
+    var pct = letter === highLetter ? highPct : 100 - highPct;
+    var name = letter === highLetter ? highName : lowName;
+    var near = pct >= 45 && pct <= 55;
+    var line = near
+      ? pct + '% ' + name + ': your answers sit near the middle, a bit of both.'
+      : pct + '% ' + name + ': ' + (letter === highLetter ? highLine : lowLine);
+    return {letter:letter, pct:pct, highPct:highPct, name:name, near:near, line:line, lowLetter:lowLetter, highLetter:highLetter};
+  }
+
+  function finish(){
+    var s = score();
+    var axes = [
+      lean(s.IE, 'E', 'I', 'Extraversion', 'Introversion', 'your answers lean toward getting energy from people and activity.', 'your answers lean toward getting energy from quieter time.'),
+      lean(s.SN, 'N', 'S', 'Intuition', 'Sensing', 'your answers lean toward patterns and possibilities before details.', 'your answers lean toward concrete facts and what is already known.'),
+      lean(s.FT, 'T', 'F', 'Thinking', 'Feeling', 'your answers lean toward deciding by logic and consistency.', 'your answers lean toward deciding by values and the effect on people.'),
+      lean(s.JP, 'P', 'J', 'Perceiving', 'Judging', 'your answers lean toward keeping options open and adapting.', 'your answers lean toward plans, closure, and a settled structure.')
+    ];
+    var type = axes.map(function(a){ return a.letter; }).join('');
+    lastResult = {type:type, axes:axes, scores:s};
+    document.getElementById('type').textContent = type;
+    document.getElementById('axes').innerHTML = axes.map(function(a){
+      return '<div class="axis"><div class="axis-top"><span>' + a.lowLetter + ' · ' + (100 - a.highPct) + '%</span><span>' + a.highLetter + ' · ' + a.highPct + '%</span></div>'
+        + '<div class="bar" role="img" aria-label="' + a.line + '"><i class="left" style="width:' + (100 - a.highPct) + '%"></i><i class="right" style="width:' + a.highPct + '%"></i></div>'
+        + '<p>' + a.line + '</p>'
+        + (a.near ? '<div class="near">This axis is near 50/50. Treat it as a bit of both.</div>' : '')
+        + '</div>';
+    }).join('');
+    var d = TYPES[type];
+    document.getElementById('desc').innerHTML = '<h2>A short sketch of ' + type + '</h2>'
+      + '<p><b>Strengths.</b> ' + d.s + '</p>'
+      + '<p><b>Blind spot.</b> ' + d.b + '</p>'
+      + '<p><b>One growth tip.</b> ' + d.g + '</p>';
+    show('results');
+  }
+
+  document.getElementById('start').addEventListener('click', function(){
+    index = 0;
+    show('quiz');
+    renderQuestion();
+  });
+  document.getElementById('back').addEventListener('click', function(){
+    if (index === 0) show('intro');
+    else { index -= 1; renderQuestion(); }
+  });
+  document.getElementById('retake').addEventListener('click', function(){
+    answers = new Array(32).fill(null);
+    index = 0;
+    lastResult = null;
+    show('intro');
+  });
+  document.getElementById('download').addEventListener('click', function(){
+    if (!lastResult) return;
+    var lines = [
+      'Personality Type Test (MBTI-style)',
+      'Type: ' + lastResult.type,
+      ''
+    ];
+    lastResult.axes.forEach(function(a){
+      lines.push(a.line);
+      if (a.near) lines.push('This axis is near 50/50. Treat it as a bit of both.');
+    });
+    var d = TYPES[lastResult.type];
+    lines.push('', 'Strengths: ' + d.s, 'Blind spot: ' + d.b, 'Growth tip: ' + d.g);
+    lines.push('', 'A type test is a lens, not a verdict.');
+    lines.push('Your answers never leave this device. Nothing is sent or stored.');
+    var blob = new Blob([lines.join('\n')], {type:'text/plain'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'personality-type-result.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  });
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+  function sync(){themeBtn.textContent = isDark() ? '☀️' : '🌙';}
+  sync();
+  themeBtn.addEventListener('click', function(){
+    var n = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { sessionStorage.setItem('theme', n); } catch (e) {}
+    sync();
+  });
+})();
+</script>
+</body>
+</html>
